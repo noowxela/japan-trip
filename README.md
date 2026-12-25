@@ -98,6 +98,17 @@ That number changes when the computer rejoins Wi-Fi. Stop the server and run `np
 
 ## Push reminders setup
 
+> **Paused:** the November 2026 trip is over, so `vercel.json` no longer schedules these crons. The routes still exist and can be called by hand. For another trip, put this back in `vercel.json` and redeploy:
+>
+> ```json
+> {
+>   "crons": [
+>     { "path": "/api/cron/reminders", "schedule": "0 11 * * *" },
+>     { "path": "/api/cron/countdown", "schedule": "0 1 * * *" }
+>   ]
+> }
+> ```
+
 Two daily Web Push channels (Subscriptions are **not** stored in Notion):
 
 | Cron | Schedule | Intent |
