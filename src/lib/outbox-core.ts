@@ -1,6 +1,13 @@
 export const OUTBOX_MAX_ATTEMPTS = 5;
 
-export type OutboxKind = "toggleVisited" | "toggleSkipped" | "addSpend" | "togglePrep";
+export const OUTBOX_KINDS = [
+  "toggleVisited",
+  "toggleSkipped",
+  "addSpend",
+  "togglePrep",
+] as const;
+
+export type OutboxKind = (typeof OUTBOX_KINDS)[number];
 
 export type ToggleVisitedPayload = {
   id: string;

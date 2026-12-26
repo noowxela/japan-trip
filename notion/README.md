@@ -1,21 +1,18 @@
-# Japan Trip — Notion as Code
+# Japan Trip — Notion schema
 
-Empty **Days**, **Places**, **Stays**, and **Transit** databases under a **Japan Trip** hub page.
+Empty **Days**, **Places**, **Stays**, **Transit**, **Spend**, **Editors**, and **Prep** databases under a **Japan Trip** hub page.
 
-## Apply (primary)
+## Apply
 
-```sh
-npm install
-ntn login   # once, if you are not using NOTION_API_TOKEN
-ntn notion-as-code apply .
-```
-
-Notion-as-Code is alpha. If apply is rejected, use the public API fallback:
+From the repo root:
 
 ```sh
-npm run setup:api
+npm run setup:notion
+npm run migrate:v2
 ```
 
-That script needs `NOTION_API_TOKEN` (or `NOTION_TOKEN`) and a parent page the integration can write to (`NOTION_PARENT_PAGE_ID`). It writes data-source IDs to `../.env.local`.
+`setup:notion` runs `npm run setup:api` in this folder. It needs `NOTION_TOKEN` (or `NOTION_API_TOKEN`) and a parent page the integration can write to (`NOTION_PARENT_PAGE_ID`). It writes data-source IDs to `../.env.local`.
 
-Do not change `resourceId` values in `src/main.ts` after a successful apply.
+Later columns: see [docs/setup.md](../docs/setup.md). Do not change `resourceId` values in `src/main.ts` after a successful apply.
+
+Agent notes: [AGENTS.md](AGENTS.md).
