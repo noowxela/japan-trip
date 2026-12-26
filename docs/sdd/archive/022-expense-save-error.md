@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-11-06
-- **Related:** [architecture](../architecture.md), [006 quick expense](006-quick-expense-forms.md), [004 offline](004-offline-mode.md)
+- **Related:** [architecture](../../architecture.md), [006 quick expense](006-quick-expense-forms.md), [004 offline](004-offline-mode.md)
 
 ## 1. Context / current architecture
 

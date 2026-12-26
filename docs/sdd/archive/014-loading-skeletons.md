@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-29
-- **Related:** [architecture](../architecture.md), [007 skeletons](007-map-feedback-a11y.md), [008 compact schedule/budget/map](008-compact-schedule-budget-map.md), [009 compact all pages](009-compact-all-pages.md)
+- **Related:** [architecture](../../architecture.md), [007 skeletons](007-map-feedback-a11y.md), [008 compact schedule/budget/map](008-compact-schedule-budget-map.md), [009 compact all pages](009-compact-all-pages.md)
 
 ## 1. Context / current architecture
 

@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { t } from "@/lib/i18n/dictionaries";
+import { dictionaries, t } from "@/lib/i18n/dictionaries";
+
+describe("dictionary parity", () => {
+  it("keeps zh and en keys identical", () => {
+    expect(Object.keys(dictionaries.zh).sort()).toEqual(
+      Object.keys(dictionaries.en).sort(),
+    );
+  });
+});
 
 describe("t()", () => {
   it("interpolates variables", () => {

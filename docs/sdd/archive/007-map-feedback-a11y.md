@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-27
-- **Related:** [architecture](../architecture.md), [004 offline](004-offline-mode.md), [005 visual tokens](005-visual-tokens-dark-mode.md), [001 schedule polish](001-schedule-visual-polish.md)
+- **Related:** [architecture](../../architecture.md), [004 offline](004-offline-mode.md), [005 visual tokens](005-visual-tokens-dark-mode.md), [001 schedule polish](001-schedule-visual-polish.md)
 
 ## 1. Context / current architecture
 

@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-11-04
-- **Related:** [architecture](../architecture.md), [004 offline outbox](004-offline-mode.md), [006 quick expense](006-quick-expense-forms.md), [todo backlog「分账结算」](../todo.md)
+- **Related:** [architecture](../../architecture.md), [004 offline outbox](004-offline-mode.md), [006 quick expense](006-quick-expense-forms.md), [todo backlog「分账结算」](../../todo.md)
 
 ## 1. Context / current architecture
 
