@@ -41,3 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# phase 3 ablation workdirs and score files
+.ablation-runs
+
