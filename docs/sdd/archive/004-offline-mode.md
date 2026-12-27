@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-27
-- **Related:** [architecture](../architecture.md), [003 unified schedule](003-unified-schedule-zh.md)
+- **Related:** [architecture](../../architecture.md), [003 unified schedule](003-unified-schedule-zh.md)
 
 ## 1. Context / current architecture
 

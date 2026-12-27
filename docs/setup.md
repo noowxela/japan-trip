@@ -4,27 +4,30 @@ Full install, Notion bootstrap, run, and push setup live in the [README](../READ
 
 ## Before deploying a schema change
 
-New Notion columns ship through `notion/scripts/migrate-v2.mjs`, which only adds missing columns:
+New Notion columns ship through one-shot scripts under `notion/scripts/`. They add missing schema only; they do not rewrite rows.
 
-```bash
-npm run migrate:v2
-```
+Run the matching command against the live workspace (`NOTION_TOKEN` from `.env.local`) **before** deploying code that writes the column. If the command cannot reach Notion, add the property by hand with the exact name.
 
-Run it against the live workspace (uses `NOTION_TOKEN` from `.env.local`) before deploying code that writes the column. Current columns that need it:
-
-| Column | Database | Since |
+| Column / option | Database | Command |
 | --- | --- | --- |
-| `Split with` (multi-select) | Spend | [SDD 016](sdd/016-settle-up-split.md) — added to live Notion 2026-11-04 |
-| `Ride-hailing` (Mode select) | Transit | [SDD 023](sdd/023-schedule-spend-links.md) — `npm run migrate:transit-ride-hailing` |
-| `Train` (Mode select) | Transit | `npm run migrate:transit-train` |
-| `Place` (relation) | Spend → Places | [SDD 023](sdd/023-schedule-spend-links.md) — `npm run migrate:spend-place` |
-| `Transit` (relation) | Spend → Transit | [SDD 023](sdd/023-schedule-spend-links.md) — `npm run migrate:spend-transit` |
-| `Each Paid Own` (checkbox) | Spend | `npm run migrate:spend-each-paid-own` — Amount is one person's fare; totals count × participants |
+| v2 Start / map / Spend columns | several | `npm run migrate:v2` |
+| `Visited` | Transit | `npm run migrate:transit-visited` |
+| `Skipped` (checkbox) | Places and Transit | `npm run migrate:skipped` |
+| `Maps URL`, `Lat`, `Lng` | Stays | `npm run migrate:stay-maps` |
+| `Split with` (multi-select) | Spend | `npm run migrate:v2` — [SDD 016](sdd/archive/016-settle-up-split.md) |
+| `Ride-hailing` category | Spend | `npm run migrate:spend-ride-hailing` |
+| `Ride-hailing` Mode option | Transit | `npm run migrate:transit-ride-hailing` |
+| `Train` Mode option | Transit | `npm run migrate:transit-train` |
+| `Place` (relation) | Spend → Places | `npm run migrate:spend-place` |
+| `Transit` (relation) | Spend → Transit | `npm run migrate:spend-transit` |
+| `Each Paid Own` (checkbox) | Spend | `npm run migrate:spend-each-paid-own` |
+
+Until an optional column exists, writes that need it skip that field and still save the rest, except `Skipped`: marking a stop skipped errors until the checkbox exists.
 
 ## External services (no keys)
 
 | Service | Used for | Notes |
 | --- | --- | --- |
 | Frankfurter / open.er-api | MYR→JPY | Fallback rate `JPY_PER_RM` |
-| Open-Meteo | Daily weather on Schedule + evening rain push | [SDD 017](sdd/017-weather-rain-hint.md); free non-commercial tier |
+| Open-Meteo | Daily weather on Schedule + evening rain push | [SDD 017](sdd/archive/017-weather-rain-hint.md); free non-commercial tier |
 | Nominatim | Geocoding | Landmark table first |

@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-27
-- **Related:** [architecture](../architecture.md), [001 schedule polish](001-schedule-visual-polish.md), [002 tests/CI](002-tests-ci-lint.md)
+- **Related:** [architecture](../../architecture.md), [001 schedule polish](001-schedule-visual-polish.md), [002 tests/CI](002-tests-ci-lint.md)
 
 ## 1. Context / current architecture
 

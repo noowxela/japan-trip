@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-27
-- **Related:** [architecture](../architecture.md), surfaces Schedule `/schedule`, Today `/today`, Day `/days/[id]` (shared `DayAgendaBoard`)
+- **Related:** [architecture](../../architecture.md), surfaces Schedule `/schedule`, Today `/today`, Day `/days/[id]` (shared `DayAgendaBoard`)
 
 ## 1. Context / current architecture
 

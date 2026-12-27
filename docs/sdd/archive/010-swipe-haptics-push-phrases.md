@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-27
-- **Related:** [architecture](../architecture.md), [004 offline](004-offline-mode.md), [007 feedback/a11y](007-map-feedback-a11y.md), [009 compact](009-compact-all-pages.md), [todo](../todo.md), README Push reminders setup
+- **Related:** [architecture](../../architecture.md), [004 offline](004-offline-mode.md), [007 feedback/a11y](007-map-feedback-a11y.md), [009 compact](009-compact-all-pages.md), [todo](../../todo.md), README Push reminders setup
 
 ## 1. Context / current architecture
 

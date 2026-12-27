@@ -3,7 +3,7 @@
 - **Repo:** `japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-28
-- **Related:** [docs/architecture.md](../architecture.md), [004-offline-mode](004-offline-mode.md), [007-map-feedback-a11y](007-map-feedback-a11y.md), [010-swipe-haptics-push-phrases](010-swipe-haptics-push-phrases.md)
+- **Related:** [docs/architecture.md](../../architecture.md), [004-offline-mode](004-offline-mode.md), [007-map-feedback-a11y](007-map-feedback-a11y.md), [010-swipe-haptics-push-phrases](010-swipe-haptics-push-phrases.md)
 
 ## 1. Context / current architecture
 

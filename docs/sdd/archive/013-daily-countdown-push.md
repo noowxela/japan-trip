@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-28
-- **Related:** [architecture](../architecture.md), [010 Web Push](010-swipe-haptics-push-phrases.md), README Push reminders setup
+- **Related:** [architecture](../../architecture.md), [010 Web Push](010-swipe-haptics-push-phrases.md), README Push reminders setup
 
 ## 1. Context / current architecture
 

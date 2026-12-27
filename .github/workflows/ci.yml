@@ -33,6 +33,9 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Docs
+        run: npm run check:docs
+
       # Production build. Typecheck/lint/unit tests do not run the Next.js build,
       # so a broken route, bad import or config error used to reach main unnoticed.
       - name: Build

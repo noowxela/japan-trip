@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "check:docs": "node scripts/check-docs.mjs",
     "setup:notion": "npm run setup:api --prefix notion",
     "migrate:v2": "npm run migrate:v2 --prefix notion",
     "sync:place-maps": "node notion/scripts/sync-place-maps.mjs",

@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-28
-- **Related:** [architecture](../architecture.md), [010 phrases](010-swipe-haptics-push-phrases.md), [009 offline #185](009-compact-all-pages.md)
+- **Related:** [architecture](../../architecture.md), [010 phrases](010-swipe-haptics-push-phrases.md), [009 offline #185](009-compact-all-pages.md)
 
 ## 1. Context / current architecture
 

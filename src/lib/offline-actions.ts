@@ -16,6 +16,7 @@ import {
   shouldDedupeSpendReplay,
   type AddSpendPayload,
   type OutboxEntry,
+  type OutboxKind,
   type TogglePrepPayload,
   type ToggleSkippedPayload,
   type ToggleVisitedPayload,
@@ -30,7 +31,7 @@ export type OfflineEnqueueResult =
   | {
       status: "queued";
       entryId: string;
-      kind: "toggleVisited" | "toggleSkipped" | "addSpend" | "togglePrep";
+      kind: OutboxKind;
       payload:
         | ToggleVisitedPayload
         | ToggleSkippedPayload

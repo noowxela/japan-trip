@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-11-04
-- **Related:** [architecture](../architecture.md), [010 push](010-swipe-haptics-push-phrases.md), [004 offline snapshot](004-offline-mode.md), [todo backlog「天气」](../todo.md)
+- **Related:** [architecture](../../architecture.md), [010 push](010-swipe-haptics-push-phrases.md), [004 offline snapshot](004-offline-mode.md), [todo backlog「天气」](../../todo.md)
 
 ## 1. Context / current architecture
 

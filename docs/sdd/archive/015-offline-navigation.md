@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-11-04
-- **Related:** [004 offline mode](004-offline-mode.md), [014 loading skeletons](014-loading-skeletons.md), [risks](../risks.md)
+- **Related:** [004 offline mode](004-offline-mode.md), [014 loading skeletons](014-loading-skeletons.md), [risks](../../risks.md)
 
 ## 1. Context / current architecture
 

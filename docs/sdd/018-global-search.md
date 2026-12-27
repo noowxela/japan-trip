@@ -1,9 +1,9 @@
 # SDD: Global search (offline-capable)
 
-- **Repo:** `o000o_active/japan_trip_app`
+- **Repo:** `noowxela/japan-trip`
 - **Status:** `draft`
 - **Date:** 2026-11-04
-- **Related:** [architecture](../architecture.md), [004 offline snapshot](004-offline-mode.md), [015 offline navigation](015-offline-navigation.md), [todo backlog「全局搜索」](../todo.md)
+- **Related:** [architecture](../architecture.md), [004 offline snapshot](archive/004-offline-mode.md), [015 offline navigation](archive/015-offline-navigation.md), [todo](../todo.md)
 
 ## 1. Context / current architecture
 

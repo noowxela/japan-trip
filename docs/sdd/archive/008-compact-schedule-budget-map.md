@@ -3,7 +3,7 @@
 - **Repo:** `o000o_active/japan_trip_app`
 - **Status:** `implemented`
 - **Date:** 2026-10-27
-- **Related:** [architecture](../architecture.md), [001 schedule polish](001-schedule-visual-polish.md), [003 unified schedule](003-unified-schedule-zh.md), [006 quick expense](006-quick-expense-forms.md), [007 map feedback](007-map-feedback-a11y.md)
+- **Related:** [architecture](../../architecture.md), [001 schedule polish](001-schedule-visual-polish.md), [003 unified schedule](003-unified-schedule-zh.md), [006 quick expense](006-quick-expense-forms.md), [007 map feedback](007-map-feedback-a11y.md)
 
 ## 1. Context / current architecture
 
