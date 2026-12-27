@@ -89,4 +89,4 @@ npm run ablation:probe
 ABLATION_RUNNER='your-coding-agent --cwd {workdir} --prompt-file {prompt}' npm run ablation:run
 ```
 
-`scripts/ablation/run.mjs` exits 2 and writes no scores when no runner is available. `scripts/ablation/aggregate.mjs` refuses to fill missing score files.
+`scripts/ablation/run.mjs` exits 2 and writes no scores when `ABLATION_RUNNER` is unset. The probe stays offline so `npm test` does not download CLIs. `scripts/ablation/aggregate.mjs` refuses to fill missing score files.

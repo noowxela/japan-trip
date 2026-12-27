@@ -13,13 +13,6 @@ function which(name) {
   return result.status === 0 ? result.stdout.trim() : null;
 }
 
-function run(command, args) {
-  return spawnSync(command, args, {
-    encoding: "utf8",
-    timeout: 20000,
-  });
-}
-
 const found = [];
 const missing = [];
 for (const name of RUNNER_CANDIDATES) {
@@ -36,9 +29,6 @@ const envNames = Object.keys(process.env)
   )
   .sort();
 
-const agentSdk = run("npx", ["--yes", "@grok/agent-sdk@0.8.7", "whoami", "--json"]);
-const agentSdkSignedIn = agentSdk.status === 0;
-
 const override = process.env.ABLATION_RUNNER || null;
 const usable = Boolean(override) || (found.length > 0 && envNames.length > 0);
 
@@ -48,13 +38,6 @@ const report = {
   foundOnPath: found,
   missingFromPath: missing,
   modelEnvNamesPresent: envNames,
-  agentSdk: {
-    attempted: true,
-    signedIn: agentSdkSignedIn,
-    status: agentSdk.status,
-    stderr: (agentSdk.stderr || "").trim().slice(0, 500),
-    stdout: (agentSdk.stdout || "").trim().slice(0, 500),
-  },
   reason: usable
     ? "A runner override or a PATH CLI plus model credentials is present."
     : "No coding-agent CLI with model credentials is available in this environment.",

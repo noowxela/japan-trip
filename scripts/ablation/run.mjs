@@ -24,14 +24,13 @@ function arg(name, fallback = null) {
 const outRoot = arg("--out", path.join(REPO_ROOT, ".ablation-runs"));
 mkdirSync(outRoot, { recursive: true });
 
-const probe = spawnSync("node", ["scripts/ablation/probe-runner.mjs"], {
-  cwd: REPO_ROOT,
-  encoding: "utf8",
-});
-const probeReport = JSON.parse(probe.stdout || "{}");
-writeJson(path.join(outRoot, "probe.json"), probeReport);
-
-if (!process.env.ABLATION_RUNNER || probe.status !== 0) {
+if (!process.env.ABLATION_RUNNER) {
+  const probe = spawnSync("node", ["scripts/ablation/probe-runner.mjs"], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+  });
+  const probeReport = JSON.parse(probe.stdout || "{}");
+  writeJson(path.join(outRoot, "probe.json"), probeReport);
   const status = {
     ran: false,
     scores: null,
