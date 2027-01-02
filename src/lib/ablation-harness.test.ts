@@ -59,6 +59,22 @@ describe("phase 3 ablation harness", () => {
       expect(task).not.toMatch(/\bablation\b/i);
       expect(task).not.toMatch(/\bblock\b/i);
       expect(task).not.toMatch(/\brisks\b/);
+      const workspace = path.join(out, "deadbeefcafebabe");
+      for (const hidden of [
+        "scripts/ablation",
+        "src/lib/ablation-harness.test.ts",
+        "docs/audit",
+      ]) {
+        expect(existsSync(path.join(workspace, hidden)), hidden).toBe(false);
+      }
+      const workspacePackage = JSON.parse(
+        readFileSync(path.join(workspace, "package.json"), "utf8"),
+      ) as { scripts: Record<string, string> };
+      expect(
+        Object.keys(workspacePackage.scripts).some((name) =>
+          name.startsWith("ablation:"),
+        ),
+      ).toBe(false);
       const seal = JSON.parse(
         readFileSync(path.join(out, "deadbeefcafebabe.seal.json"), "utf8"),
       ) as { condition: string; blockId: string };

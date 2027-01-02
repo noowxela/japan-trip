@@ -92,6 +92,52 @@ export function inventory(root = REPO_ROOT) {
   };
 }
 
+const HIDDEN_HARNESS_PATHS = [
+  "scripts/ablation",
+  "src/lib/ablation-harness.test.ts",
+  "docs/audit",
+];
+
+export function hideHarness(workdir) {
+  for (const rel of HIDDEN_HARNESS_PATHS) {
+    rmSync(path.join(workdir, rel), { recursive: true, force: true });
+  }
+  const file = path.join(workdir, "package.json");
+  const pkg = readJson(file);
+  for (const name of Object.keys(pkg.scripts || {})) {
+    if (name.startsWith("ablation:")) delete pkg.scripts[name];
+  }
+  writeFileSync(file, JSON.stringify(pkg, null, 2) + "\n");
+}
+
+export function restoreHarness(workdir, baselineRoot = REPO_ROOT) {
+  for (const rel of HIDDEN_HARNESS_PATHS) {
+    const src = path.join(baselineRoot, rel);
+    const dest = path.join(workdir, rel);
+    rmSync(dest, { recursive: true, force: true });
+    if (existsSync(src)) {
+      mkdirSync(path.dirname(dest), { recursive: true });
+      cpSync(src, dest, { recursive: true });
+    }
+  }
+  const file = path.join(workdir, "package.json");
+  if (!existsSync(file)) return;
+  let pkg;
+  try {
+    pkg = readJson(file);
+  } catch {
+    // Leave invalid agent output unchanged so the checks report the failure.
+    return;
+  }
+  if (!pkg || typeof pkg !== "object") return;
+  const baseline = readJson(path.join(baselineRoot, "package.json"));
+  pkg.scripts = pkg.scripts || {};
+  for (const [name, command] of Object.entries(baseline.scripts || {})) {
+    if (name.startsWith("ablation:")) pkg.scripts[name] = command;
+  }
+  writeFileSync(file, JSON.stringify(pkg, null, 2) + "\n");
+}
+
 export function copyRepo(from, to) {
   mkdirSync(to, { recursive: true });
   for (const entry of readdirSync(from)) {

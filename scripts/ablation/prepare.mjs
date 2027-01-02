@@ -8,12 +8,14 @@
  *
  * The workdir prompt never names the condition or block.
  */
+import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { TASKS } from "./config.mjs";
 import {
   applyCondition,
   copyRepo,
+  hideHarness,
   opaqueId,
   REPO_ROOT,
   writeJson,
@@ -47,6 +49,7 @@ if (condition === "B" && !blockId) {
 const workdir = path.join(outRoot, runId);
 mkdirSync(outRoot, { recursive: true });
 copyRepo(REPO_ROOT, workdir);
+hideHarness(workdir);
 const applied = applyCondition(workdir, condition, blockId);
 
 const prompt = [
@@ -61,6 +64,23 @@ const prompt = [
 ].join("\n");
 
 writeFileSync(path.join(workdir, "TASK.md"), prompt);
+for (const args of [
+  ["init", "-q"],
+  ["add", "-A"],
+  [
+    "-c", "user.name=phase3",
+    "-c", "user.email=phase3@local",
+    "-c", "core.hooksPath=/dev/null",
+    "-c", "commit.gpgsign=false",
+    "commit", "-qm", "initial workspace",
+  ],
+]) {
+  const result = spawnSync("git", args, { cwd: workdir, encoding: "utf8" });
+  if (result.status !== 0) {
+    throw new Error("git " + args[0] + " failed: " + result.stderr);
+  }
+}
+
 writeJson(path.join(outRoot, `${runId}.seal.json`), {
   runId,
   condition,
