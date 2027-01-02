@@ -59,6 +59,9 @@
   "overrides": {
     "@serwist/turbopack": {
       "semver": "7.8.6"
+    },
+    "@serwist/build": {
+      "glob": "15.0.21"
     }
   }
 }
