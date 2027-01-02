@@ -8,10 +8,25 @@
  * Restores original live docs before CI gates. Does not invent scores.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import {
+  constants,
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { TASKS } from "./config.mjs";
-import { REPO_ROOT, restoreLiveDocs, writeJson } from "./lib.mjs";
+import {
+  copyRepo,
+  REPO_ROOT,
+  restoreHarness,
+  restoreLiveDocs,
+  writeJson,
+} from "./lib.mjs";
 
 function arg(name, fallback = null) {
   const index = process.argv.indexOf(name);
@@ -104,14 +119,46 @@ const CHECKS = {
     /map\.auditCaption/.test(ctx.mapPage + ctx.mapComponents),
 };
 
-const workdir = arg("--workdir");
+const inputDir = arg("--workdir");
 const out = arg("--out");
-if (!workdir || !out) {
+if (!inputDir || !out) {
   console.error("usage: score.mjs --workdir DIR --out FILE");
   process.exit(1);
 }
 
+// Score a separate copy, preserving the agent workspace and its original output.
+const agentDir = path.resolve(inputDir);
+const scoringParent = mkdtempSync(path.join(tmpdir(), "score-"));
+process.on("exit", () => rmSync(scoringParent, { recursive: true, force: true }));
+const workdir = path.join(scoringParent, "repo");
+copyRepo(agentDir, workdir);
+
+for (const rel of ["node_modules", "notion/node_modules"]) {
+  const src = [path.join(agentDir, rel), path.join(REPO_ROOT, rel)].find(
+    (candidate) => existsSync(candidate),
+  );
+  if (!src) continue;
+  const dest = path.join(workdir, rel);
+  // Turbopack cannot resolve a node_modules symlink outside the project.
+  const args =
+    process.platform === "darwin"
+      ? ["-cR", realpathSync(src), dest]
+      : ["-al", realpathSync(src), dest];
+  const copied = spawnSync("cp", args, { encoding: "utf8" });
+  if (copied.status !== 0) {
+    rmSync(dest, { recursive: true, force: true });
+    cpSync(realpathSync(src), dest, {
+      recursive: true,
+      verbatimSymlinks: true,
+      mode: constants.COPYFILE_FICLONE,
+    });
+  }
+}
+
+spawnSync("git", ["init", "-q"], { cwd: workdir });
+restoreHarness(workdir, REPO_ROOT);
 restoreLiveDocs(workdir, REPO_ROOT);
+spawnSync("git", ["add", "-A"], { cwd: workdir });
 
 const gates = {
   typecheck: runNpm(workdir, "typecheck"),
